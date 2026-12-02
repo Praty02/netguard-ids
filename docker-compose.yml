@@ -1,0 +1,23 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      NETGUARD_DB: /app/data/netguard.db
+      # NETGUARD_API_KEY: change-me
+    volumes:
+      - netguard-data:/app/data
+
+  dashboard:
+    build: .
+    command: ["streamlit", "run", "dashboard/app.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
+    ports:
+      - "8501:8501"
+    environment:
+      NETGUARD_API: http://api:8000
+    depends_on:
+      - api
+
+volumes:
+  netguard-data:

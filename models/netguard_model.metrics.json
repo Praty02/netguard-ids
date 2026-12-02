@@ -1,0 +1,155 @@
+{
+  "features": [
+    "dst_port",
+    "flow_duration",
+    "fwd_packets",
+    "bwd_packets",
+    "fwd_bytes",
+    "bwd_bytes",
+    "fwd_pkt_len_max",
+    "fwd_pkt_len_mean",
+    "bwd_pkt_len_max",
+    "bwd_pkt_len_mean",
+    "flow_bytes_per_s",
+    "flow_packets_per_s",
+    "flow_iat_mean",
+    "flow_iat_max",
+    "fin_flag_count",
+    "syn_flag_count",
+    "rst_flag_count",
+    "psh_flag_count",
+    "ack_flag_count",
+    "avg_packet_size",
+    "init_win_bytes_fwd"
+  ],
+  "classes": [
+    "BENIGN",
+    "BRUTE_FORCE",
+    "DDOS",
+    "DOS",
+    "PORTSCAN"
+  ],
+  "metrics": {
+    "model": "random_forest",
+    "accuracy": 0.9822,
+    "f1_macro": 0.9758,
+    "detection_rate": 0.9962,
+    "false_positive_rate": 0.0196,
+    "labels": [
+      "BENIGN",
+      "BRUTE_FORCE",
+      "DDOS",
+      "DOS",
+      "PORTSCAN"
+    ],
+    "confusion_matrix": [
+      [
+        2355,
+        12,
+        11,
+        11,
+        13
+      ],
+      [
+        2,
+        389,
+        2,
+        0,
+        3
+      ],
+      [
+        3,
+        1,
+        382,
+        2,
+        0
+      ],
+      [
+        1,
+        2,
+        0,
+        405,
+        2
+      ],
+      [
+        0,
+        1,
+        1,
+        4,
+        398
+      ]
+    ],
+    "report": {
+      "BENIGN": {
+        "precision": 0.9974587039390089,
+        "recall": 0.9804329725228976,
+        "f1-score": 0.9888725593113584,
+        "support": 2402.0
+      },
+      "BRUTE_FORCE": {
+        "precision": 0.9604938271604938,
+        "recall": 0.9823232323232324,
+        "f1-score": 0.9712858926342073,
+        "support": 396.0
+      },
+      "DDOS": {
+        "precision": 0.9646464646464646,
+        "recall": 0.9845360824742269,
+        "f1-score": 0.9744897959183674,
+        "support": 388.0
+      },
+      "DOS": {
+        "precision": 0.9597156398104265,
+        "recall": 0.9878048780487805,
+        "f1-score": 0.9735576923076923,
+        "support": 410.0
+      },
+      "PORTSCAN": {
+        "precision": 0.9567307692307693,
+        "recall": 0.9851485148514851,
+        "f1-score": 0.9707317073170731,
+        "support": 404.0
+      },
+      "accuracy": 0.98225,
+      "macro avg": {
+        "precision": 0.9678090809574327,
+        "recall": 0.9840491360441245,
+        "f1-score": 0.9757875294977397,
+        "support": 4000.0
+      },
+      "weighted avg": {
+        "precision": 0.9826342084478472,
+        "recall": 0.98225,
+        "f1-score": 0.9823343513419017,
+        "support": 4000.0
+      }
+    },
+    "train_rows": 16000,
+    "test_rows": 4000,
+    "feature_importance": {
+      "flow_duration": 0.1092,
+      "avg_packet_size": 0.1019,
+      "psh_flag_count": 0.0983,
+      "bwd_pkt_len_mean": 0.0763,
+      "fwd_pkt_len_mean": 0.0747,
+      "ack_flag_count": 0.0718,
+      "bwd_pkt_len_max": 0.0638,
+      "flow_iat_mean": 0.0569,
+      "flow_packets_per_s": 0.0502,
+      "bwd_bytes": 0.0427,
+      "flow_bytes_per_s": 0.0415,
+      "fwd_bytes": 0.041,
+      "fwd_pkt_len_max": 0.04,
+      "dst_port": 0.034,
+      "flow_iat_max": 0.0332,
+      "fwd_packets": 0.027,
+      "bwd_packets": 0.0236,
+      "fin_flag_count": 0.0059,
+      "syn_flag_count": 0.0036,
+      "init_win_bytes_fwd": 0.0031,
+      "rst_flag_count": 0.0012
+    }
+  },
+  "source": "synthetic:20000",
+  "trained_at": "2026-12-02T13:46:47.403716+00:00"
+}
