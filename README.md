@@ -1,6 +1,6 @@
 # 🛡️ NetGuard: ML-Based Network Intrusion Detection System
 
-![CI](https://github.com/OWNER/netguard-ids/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Praty02/netguard-ids/actions/workflows/ci.yml/badge.svg)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
